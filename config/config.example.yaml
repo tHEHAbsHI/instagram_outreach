@@ -1,0 +1,53 @@
+# Instagram Bot Configuration Example
+# Copy this file to config.yaml and fill in your actual values
+
+# File paths
+raw_leads_file: "data/raw_leads.csv"
+processed_leads_file: "data/processed_leads.csv"
+results_file: "data/messaging_results.csv"
+report_file: "data/analytics_report.csv"
+
+# Instagram settings
+headless: false # Set to true for headless mode (no browser window)
+delay_min: 10 # Minimum delay between messages (seconds)
+delay_max: 30 # Maximum delay between messages (seconds)
+
+# Message limits
+daily_message_limit: 70 # Maximum messages per day (editable)
+messages_per_batch: 20 # Number of messages to send in each batch
+batch_pause_minutes: 40 # Minutes to wait between batches
+
+# Timezone settings
+timezone: "Australia/Sydney" # Timezone for daily message resets (UTC, EST, PST, etc.)
+
+# Anti-detection settings
+max_messages_per_session: 50 # Maximum messages per session
+session_break_hours: 2 # Hours to wait between sessions
+random_breaks: true # Enable random breaks every 5-10 messages
+
+# Gemini AI settings
+gemini_model: "gemini-2.0-flash-exp"
+max_retries: 3
+chunk_size: 50 # Number of rows per chunk for processing large CSV files
+
+# Logging
+log_level: "INFO"
+log_file: "logs/instagram_bot.log"
+
+# Analytics
+track_performance: true
+save_detailed_logs: true
+
+# Instagram accounts configuration
+# Add your Instagram accounts here
+accounts:
+  - username: "your_instagram_username1"
+    user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36"
+    proxy: "your_proxy_server:port:username:password"
+  - username: "your_instagram_username2"
+    user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/15.1 Safari/605.1.15"
+    proxy: "your_proxy_server:port:username:password"
+  # Add more accounts as needed
+  # - username: "your_instagram_username3"
+  #   user_agent: "Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
+  #   proxy: "your_proxy_server:port:username:password"
